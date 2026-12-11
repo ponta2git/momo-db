@@ -36,7 +36,7 @@ A/B は `result:<kind>:<sourceJobId>`。version、実行 attempt、再受付を�
 
 完全な例は [OCR v2](examples/ocr-completed-v2.json) と [分析 v1](examples/analysis-completed-v1.json)。例の ID・表示名は架空。[旧 OCR v1](examples/ocr-completed-v1.json) は履歴保持の検証資材であり、新規受付・配送・再送の対象ではない。
 
-共通 envelope は `notificationId`、`kind`、`schemaVersion`（A: 2、B: 1）、`sourceJobId`、`occurredAt`、`settingsGeneration`、`data`。世代・分析 input revision・試合 source revision は精度を失わない十進文字列。成功時刻と試合日時は UTC の `YYYY-MM-DDTHH:mm:ss.sssZ`、開催日は `YYYY-MM-DD`。新規受付は JSON 本文 512 KiB、最終 envelope の JSONB text 表現は A が 16 KiB、B が 256 KiB を上限とする。超過時は通知全体を省略する。保存済みの対応 version は旧上限 8 MiB まで同じ hash で照合し、未送達部分を引き継ぐ。
+共通 envelope は `notificationId`、`kind`、`schemaVersion`（A: 2、B: 1）、`sourceJobId`、`occurredAt`、`settingsGeneration`、`data`。世代・分析 input revision・試合 source revision は精度を失わない十進文字列。成功時刻と試合日時は UTC の `YYYY-MM-DDTHH:mm:ss.sssZ`、開催日は `YYYY-MM-DD`。キューで受け付ける JSON 本文の上限は 512 KiB。新規保存時は、最終 envelope の JSONB text 表現を A は 16 KiB、B は 256 KiB までとし、超過時は通知全体を省略する。既存の識別と照合するときは JSONB text の旧上限 8 MiB を適用する。再配送では DB の保存済み本文から未送達部分を引き継ぐ。
 
 | data | 固定する内容 |
 | --- | --- |
