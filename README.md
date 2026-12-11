@@ -98,7 +98,7 @@ summit の `pnpm setup` が momo-db の全 DB セットアップを自動的に�
 | [schema/matches.ts](./src/schema/matches.ts) | 試合下書き、確定試合、プレイヤー別結果・事件回数 |
 | [schema/ocr.ts](./src/schema/ocr.ts) | 入力画像、入力snapshotを持つOCRジョブ・下書き、読み取り操作 |
 | [schema/discord-notifications.ts](./src/schema/discord-notifications.ts) | 通知・設定・対象・配送部分の保存形、状態定数・型 |
-| [notifications.ts](./src/notifications.ts) | アプリ間で送受信する通知 payload と ID の契約 |
+| [notifications.ts](./src/notifications.ts) | OCR・分析完了通知の固定 payload と ID の契約 |
 | [schema/analysis/operations.ts](./src/schema/analysis/operations.ts) | 分析操作の受付、キャンペーンと対象 |
 | [schema/analysis/jobs.ts](./src/schema/analysis/jobs.ts) | 分析ジョブ・要求・試行、実行枠、対応能力 |
 | [schema/analysis/artifacts.ts](./src/schema/analysis/artifacts.ts) | 分析成果物のヘッダーと集計・詳細データ |
