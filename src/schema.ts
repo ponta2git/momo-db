@@ -119,3 +119,14 @@ export {
 } from "./schema/analysis/artifacts.js";
 
 export { achievementItems, achievementItemMaps, achievementClaims, achievementRetiredSnapshots, achievementRetiredManualSources } from "./schema/achievements.js";
+
+export {
+  seriesInsightControls,
+  seriesInsightRequests,
+  seriesInsightBatches,
+  seriesInsightBudgets,
+  seriesInsightAttempts,
+  seriesInsightSettlements,
+  seriesInsightReadings,
+  seriesInsightEvents
+} from "./schema/analysis/insights.js";

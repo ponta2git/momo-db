@@ -53,6 +53,11 @@ async function snapshot(db, projectOldColumns = false) {
     const rows = {};
     for (const { tablename } of await sql`SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename`) {
       if (projectOldColumns && tablename === 'weekly_ask_schedules') continue;
+      // The later insight expansion creates no historical requests or charges.
+      if (projectOldColumns && tablename.startsWith('series_insight_')) {
+        assert.equal((await sql`SELECT 1 FROM ${sql(tablename)} LIMIT 1`).length, 0, tablename);
+        continue;
+      }
       let value = sql`to_jsonb(record)`;
       if (projectOldColumns && tablename === 'sessions') value = sql`${value} - ARRAY['source','parent_session_id','request_id','occupies_date']`;
       if (projectOldColumns && tablename === 'discord_notification_attendance') value = sql`${value} - 'week_key'`;
